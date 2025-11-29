@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ayushman Animation</title>
+
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        #unicorn-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        /* ✅ Badge Cover Box (guaranteed hide) */
+        #badge-cover {
+            position: absolute;
+            bottom: 20px;
+            /* adjust if needed */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 220px;
+            /* slightly wider */
+            height: 70px;
+            /* slightly taller */
+            background: linear-gradient(to bottom,
+                    rgb(2, 0, 1),
+                    rgba(1, 0, 2, 1));
+            border-radius: 8px;
+            /* softens the patch */
+            z-index: 999999999;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="unicorn-container" data-us-project="RPRrScLcjVOhfqr72Hui" data-us-hide-branding="true">
+    </div>
+
+    <!-- The cover div that hides the badge -->
+    <div id="badge-cover"></div>
+
+    <script>
+        (function () {
+            if (!window.UnicornStudio) {
+                window.UnicornStudio = { isInitialized: false };
+                var s = document.createElement("script");
+                s.src = "https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@latest/dist/unicornStudio.umd.js";
+                s.onload = function () {
+                    if (!window.UnicornStudio.isInitialized) {
+                        UnicornStudio.init();
+                        window.UnicornStudio.isInitialized = true;
+                    }
+                };
+                (document.head || document.body).appendChild(s);
+            }
+        })();
+    </script>
+
+</body>
+
+</html>
